@@ -10,7 +10,11 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* CATEGORY SELECTOR */
+
+        /* ==========================================
+           CATEGORY SELECTOR
+        ========================================== */
+
         .gallery-category-selector {
             margin: 30px 0;
         }
@@ -42,7 +46,11 @@
             border-color: #e50914;
         }
 
-        /* CATEGORY CONTENT */
+
+        /* ==========================================
+           CATEGORY CONTENT
+        ========================================== */
+
         .gallery-collection {
             display: none;
             animation: galleryFade 0.4s ease;
@@ -67,7 +75,11 @@
             font-size: 13px;
         }
 
-        /* PHOTO GRID */
+
+        /* ==========================================
+           PHOTO GRID
+        ========================================== */
+
         .memory-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -124,7 +136,63 @@
             font-weight: 500;
         }
 
-        /* LARGE PHOTO VIEWER */
+
+        /* ==========================================
+           SPOTIFY PLAYLIST
+        ========================================== */
+
+        .spotify-section {
+            max-width: 1100px;
+            width: 90%;
+            margin: 50px auto;
+            padding: 35px;
+            background: #181818;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+
+        .spotify-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .spotify-heading p {
+            color: #e50914;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .spotify-heading h2 {
+            color: #ffffff;
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        .spotify-heading span {
+            color: #b3b3b3;
+            font-size: 14px;
+        }
+
+        .spotify-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .spotify-container iframe {
+            display: block;
+            width: 100%;
+            height: 380px;
+            border: none;
+            border-radius: 12px;
+        }
+
+
+        /* ==========================================
+           LARGE PHOTO VIEWER
+        ========================================== */
+
         .photo-viewer {
             display: none;
             position: fixed;
@@ -167,8 +235,13 @@
             color: #e50914;
         }
 
-        /* RESPONSIVE */
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
         @media (max-width: 768px) {
+
             .memory-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
@@ -185,9 +258,23 @@
             .memory-caption {
                 padding: 10px;
             }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .spotify-section {
+                padding: 20px;
+            }
+
+            .spotify-heading h2 {
+                font-size: 25px;
+            }
+
         }
 
         @media (max-width: 420px) {
+
             .memory-grid {
                 gap: 9px;
             }
@@ -204,9 +291,16 @@
                 max-width: 100%;
                 max-height: 80vh;
             }
+
         }
 
+
+        /* ==========================================
+           ANIMATION
+        ========================================== */
+
         @keyframes galleryFade {
+
             from {
                 opacity: 0;
                 transform: translateY(10px);
@@ -216,13 +310,20 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+
         }
+
     </style>
 </head>
 
+
 <body class="info-page gallery-page">
 
-    <!-- NAVIGATION BAR -->
+
+    <!-- ==========================================
+         NAVIGATION BAR
+    ========================================== -->
+
     <header class="main-header">
 
         <a href="index.html" class="brand-logo">HAZZZ</a>
@@ -242,9 +343,14 @@
 
     </header>
 
+
     <main class="inner-page">
 
-        <!-- GALLERY HERO -->
+
+        <!-- ==========================================
+             GALLERY HERO
+        ========================================== -->
+
         <section class="page-hero gallery-hero">
 
             <div class="page-hero-content">
@@ -267,7 +373,12 @@
 
         </section>
 
-        <!-- PHOTO GALLERY -->
+
+
+        <!-- ==========================================
+             PHOTO GALLERY
+        ========================================== -->
+
         <section class="content-section">
 
             <div class="section-heading">
@@ -286,7 +397,9 @@
 
             </div>
 
+
             <!-- CATEGORY DROPDOWN -->
+
             <div class="gallery-category-selector">
 
                 <label for="galleryCategory">
@@ -294,6 +407,7 @@
                 </label>
 
                 <select id="galleryCategory">
+
                     <option value="family">My Family</option>
                     <option value="siblings">Siblings</option>
                     <option value="myself">Myself</option>
@@ -301,11 +415,17 @@
                     <option value="school">Secondary School</option>
                     <option value="training">Industrial Training</option>
                     <option value="diploma">Diploma Era</option>
+
                 </select>
 
             </div>
 
-            <!-- 01. MY FAMILY -->
+
+
+            <!-- ==========================================
+                 01. MY FAMILY
+            ========================================== -->
+
             <div class="gallery-collection active" id="family">
 
                 <div class="collection-heading">
@@ -378,7 +498,12 @@
                 </div>
             </div>
 
-            <!-- 02. SIBLINGS -->
+
+
+            <!-- ==========================================
+                 02. SIBLINGS
+            ========================================== -->
+
             <div class="gallery-collection" id="siblings">
 
                 <div class="collection-heading">
@@ -451,7 +576,12 @@
                 </div>
             </div>
 
-            <!-- 03. MYSELF -->
+
+
+            <!-- ==========================================
+                 03. MYSELF
+            ========================================== -->
+
             <div class="gallery-collection" id="myself">
 
                 <div class="collection-heading">
@@ -524,7 +654,12 @@
                 </div>
             </div>
 
-            <!-- 04. WITH HER -->
+
+
+            <!-- ==========================================
+                 04. WITH HER
+            ========================================== -->
+
             <div class="gallery-collection" id="with-her">
 
                 <div class="collection-heading">
@@ -597,7 +732,12 @@
                 </div>
             </div>
 
-            <!-- 05. SECONDARY SCHOOL -->
+
+
+            <!-- ==========================================
+                 05. SECONDARY SCHOOL
+            ========================================== -->
+
             <div class="gallery-collection" id="school">
 
                 <div class="collection-heading">
@@ -670,7 +810,12 @@
                 </div>
             </div>
 
-            <!-- 06. INDUSTRIAL TRAINING -->
+
+
+            <!-- ==========================================
+                 06. INDUSTRIAL TRAINING
+            ========================================== -->
+
             <div class="gallery-collection" id="training">
 
                 <div class="collection-heading">
@@ -743,7 +888,12 @@
                 </div>
             </div>
 
-            <!-- 07. DIPLOMA ERA -->
+
+
+            <!-- ==========================================
+                 07. DIPLOMA ERA
+            ========================================== -->
+
             <div class="gallery-collection" id="diploma">
 
                 <div class="collection-heading">
@@ -818,98 +968,155 @@
 
         </section>
 
-        <!-- CONTACT SECTION -->
 
-<section class="content-section">
 
-    <div class="section-heading">
+        <!-- ==========================================
+             MY SPOTIFY PLAYLIST
+        ========================================== -->
 
-        <div>
-            <p class="section-kicker">
-                STAY CONNECTED
-            </p>
+        <section class="spotify-section">
 
-            <h2>
-                More About Me
-            </h2>
+            <div class="spotify-heading">
+
+                <p>MY MUSIC COLLECTION</p>
+
+                <h2>My Spotify Playlist</h2>
+
+                <span>
+                    A collection of songs that I enjoy listening to.
+                </span>
+
+            </div>
+
+            <div class="spotify-container">
+
+                <iframe
+                    src="https://open.spotify.com/embed/playlist/1PI182Cyr1TfXLU0Ps5G5N?utm_source=generator"
+                    width="100%"
+                    height="380"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                </iframe>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             CONTACT SECTION
+        ========================================== -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-kicker">
+                        STAY CONNECTED
+                    </p>
+
+                    <h2>
+                        More About Me
+                    </h2>
+                </div>
+
+            </div>
+
+            <div class="contact-strip">
+
+                <!-- INSTAGRAM -->
+
+                <div>
+                    <span class="contact-label">
+                        INSTAGRAM
+                    </span>
+
+                    <a href="https://www.instagram.com/hq_antisocial?lqvp=MXV0NGl4emV3NWQ2Yg%3D%3D&utm_source=qr"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        @hq_antisocial
+
+                    </a>
+                </div>
+
+
+                <!-- FACEBOOK -->
+
+                <div>
+                    <span class="contact-label">
+                        FACEBOOK
+                    </span>
+
+                    <a href="https://www.facebook.com/Muhd_Haziq/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Muhd Haziq
+
+                    </a>
+                </div>
+
+
+                <!-- TIKTOK -->
+
+                <div>
+                    <span class="contact-label">
+                        TIKTOK
+                    </span>
+
+                    <a href="https://www.tiktok.com/@.hasleepy"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        @hasleepy
+
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             LARGE PHOTO VIEWER
+        ========================================== -->
+
+        <div class="photo-viewer" id="photoViewer">
+
+            <button class="photo-viewer-close"
+                    id="closeViewer"
+                    aria-label="Close photo viewer">
+
+                &times;
+
+            </button>
+
+            <img src=""
+                 alt="Enlarged gallery photograph"
+                 id="viewerImage">
+
         </div>
 
-    </div>
 
-    <div class="contact-strip">
-
-        <!-- INSTAGRAM -->
-        <div>
-            <span class="contact-label">
-                INSTAGRAM
-            </span>
-
-            <a href="https://www.instagram.com/hq_antisocial?lqvp=MXV0NGl4emV3NWQ2Yg%3D%3D&utm_source=qr"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                @hq_antisocial
-
-            </a>
-        </div>
+    </main>
 
 
-        <!-- FACEBOOK -->
-        <div>
-            <span class="contact-label">
-                FACEBOOK
-            </span>
 
-            <a href="https://www.facebook.com/Muhd_Haziq/"
-               target="_blank"
-               rel="noopener noreferrer">
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
 
-                Muhd Haziq
-
-            </a>
-        </div>
-
-
-        <!-- TIKTOK -->
-        <div>
-            <span class="contact-label">
-                TIKTOK
-            </span>
-
-            <a href="https://www.tiktok.com/@.hasleepy"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                @hasleepy
-
-            </a>
-        </div>
-
-
-    </div>
-
-</section>
-
-
-    <!-- LARGE PHOTO VIEWER -->
-    <div class="photo-viewer" id="photoViewer">
-
-        <button class="photo-viewer-close"
-                id="closeViewer"
-                aria-label="Close photo viewer">
-            &times;
-        </button>
-
-        <img src="" alt="Enlarged gallery photograph" id="viewerImage">
-
-    </div>
-
-    <!-- FOOTER -->
     <footer class="site-footer">
 
         <a href="index.html" class="footer-logo">HAZZZ</a>
 
-        <p>© 2026 created by Vyron Qymberlly.Personal Website.</p>
+        <p>© 2026 created by Vyron Qymberlly. Personal Website.</p>
 
         <p class="footer-tagline">
             Every life has a story. This is mine.
@@ -917,31 +1124,50 @@
 
     </footer>
 
-    <!-- GALLERY JAVASCRIPT -->
+
+
+    <!-- ==========================================
+         GALLERY JAVASCRIPT
+    ========================================== -->
+
     <script>
 
+        // ==========================================
         // CHANGE PHOTO CATEGORY
+        // ==========================================
+
         const categorySelect = document.getElementById("galleryCategory");
+
         const collections = document.querySelectorAll(".gallery-collection");
 
         categorySelect.addEventListener("change", function () {
 
             collections.forEach(function (collection) {
+
                 collection.classList.remove("active");
+
             });
 
             const selectedCollection = document.getElementById(this.value);
 
             if (selectedCollection) {
+
                 selectedCollection.classList.add("active");
+
             }
 
         });
 
 
+
+        // ==========================================
         // OPEN LARGE PHOTO
+        // ==========================================
+
         const photoViewer = document.getElementById("photoViewer");
+
         const viewerImage = document.getElementById("viewerImage");
+
         const closeViewer = document.getElementById("closeViewer");
 
         document.querySelectorAll(".memory-photo img").forEach(function (photo) {
@@ -949,9 +1175,11 @@
             photo.addEventListener("click", function () {
 
                 viewerImage.src = this.src;
+
                 viewerImage.alt = this.alt;
 
                 photoViewer.classList.add("active");
+
                 document.body.style.overflow = "hidden";
 
             });
@@ -959,11 +1187,17 @@
         });
 
 
+
+        // ==========================================
         // CLOSE PHOTO VIEWER
+        // ==========================================
+
         function closePhotoViewer() {
 
             photoViewer.classList.remove("active");
+
             viewerImage.src = "";
+
             document.body.style.overflow = "";
 
         }
@@ -971,21 +1205,36 @@
         closeViewer.addEventListener("click", closePhotoViewer);
 
 
-        // CLOSE WHEN CLICKING OUTSIDE THE PHOTO
+
+        // ==========================================
+        // CLOSE WHEN CLICKING OUTSIDE PHOTO
+        // ==========================================
+
         photoViewer.addEventListener("click", function (event) {
 
             if (event.target === photoViewer) {
+
                 closePhotoViewer();
+
             }
 
         });
 
 
+
+        // ==========================================
         // CLOSE USING ESCAPE KEY
+        // ==========================================
+
         document.addEventListener("keydown", function (event) {
 
-            if (event.key === "Escape" && photoViewer.classList.contains("active")) {
+            if (
+                event.key === "Escape" &&
+                photoViewer.classList.contains("active")
+            ) {
+
                 closePhotoViewer();
+
             }
 
         });
