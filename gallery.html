@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | HAZZZ</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* CATEGORY SELECTOR */
+        .gallery-category-selector {
+            margin: 30px 0;
+        }
+
+        .gallery-category-selector label {
+            display: block;
+            color: #b3b3b3;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .gallery-category-selector select {
+            width: 100%;
+            max-width: 380px;
+            padding: 16px 18px;
+            background: #202020;
+            color: #ffffff;
+            border: 1px solid #444;
+            border-left: 4px solid #e50914;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 15px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .gallery-category-selector select:focus {
+            border-color: #e50914;
+        }
+
+        /* CATEGORY CONTENT */
+        .gallery-collection {
+            display: none;
+            animation: galleryFade 0.4s ease;
+        }
+
+        .gallery-collection.active {
+            display: block;
+        }
+
+        .collection-heading {
+            margin: 35px 0 20px;
+        }
+
+        .collection-heading h3 {
+            color: #ffffff;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .collection-heading p {
+            color: #b3b3b3;
+            font-size: 13px;
+        }
+
+        /* PHOTO GRID */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .memory-card {
+            background: #181818;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.15);
+        }
+
+        .memory-photo {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background: #252525;
+            cursor: pointer;
+        }
+
+        .memory-photo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s ease;
+        }
+
+        .memory-photo:hover img {
+            opacity: 0.8;
+            transform: scale(1.04);
+        }
+
+        .memory-caption {
+            padding: 15px;
+        }
+
+        .memory-caption span {
+            color: #e50914;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .memory-caption h4 {
+            color: #ffffff;
+            font-size: 15px;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* LARGE PHOTO VIEWER */
+        .photo-viewer {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            align-items: center;
+            justify-content: center;
+            padding: 60px 25px 25px;
+        }
+
+        .photo-viewer.active {
+            display: flex;
+        }
+
+        .photo-viewer img {
+            display: block;
+            max-width: 90%;
+            max-height: 85vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 5px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .photo-viewer-close {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 40px;
+            cursor: pointer;
+            z-index: 10000;
+        }
+
+        .photo-viewer-close:hover {
+            color: #e50914;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .memory-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .memory-photo {
+                height: 220px;
+            }
+
+            .collection-heading h3 {
+                font-size: 22px;
+            }
+
+            .memory-caption {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .memory-grid {
+                gap: 9px;
+            }
+
+            .memory-photo {
+                height: 170px;
+            }
+
+            .memory-caption h4 {
+                font-size: 13px;
+            }
+
+            .photo-viewer img {
+                max-width: 100%;
+                max-height: 80vh;
+            }
+        }
+
+        @keyframes galleryFade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="info-page gallery-page">
+
+    <!-- NAVIGATION BAR -->
+    <header class="main-header">
+
+        <a href="index.html" class="brand-logo">HAZZZ</a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="background.html">About Me</a>
+            <a href="education.html">Education</a>
+            <a href="experience.html">Experience</a>
+            <a href="gallery.html" class="active">Gallery</a>
+        </nav>
+
+        <div class="header-profile">
+            <span>MY PROFILE</span>
+            <div class="profile-icon">H</div>
+        </div>
+
+    </header>
+
+    <main class="inner-page">
+
+        <!-- GALLERY HERO -->
+        <section class="page-hero gallery-hero">
+
+            <div class="page-hero-content">
+
+                <p class="section-kicker">
+                    HAZZZ PHOTO COLLECTION
+                </p>
+
+                <h1>
+                    MEMORIES<br>
+                    ON REPEAT
+                </h1>
+
+                <p>
+                    A visual collection of moments, experiences
+                    and memories that are worth keeping.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- PHOTO GALLERY -->
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-kicker">
+                        MY PERSONAL COLLECTION
+                    </p>
+
+                    <h2>Captured Moments</h2>
+                </div>
+
+                <span class="section-note">
+                    Choose a collection to explore
+                </span>
+
+            </div>
+
+            <!-- CATEGORY DROPDOWN -->
+            <div class="gallery-category-selector">
+
+                <label for="galleryCategory">
+                    SELECT PHOTO CATEGORY
+                </label>
+
+                <select id="galleryCategory">
+                    <option value="family">My Family</option>
+                    <option value="siblings">Siblings</option>
+                    <option value="myself">Myself</option>
+                    <option value="with-her">With Her</option>
+                    <option value="school">Secondary School</option>
+                    <option value="training">Industrial Training</option>
+                    <option value="diploma">Diploma Era</option>
+                </select>
+
+            </div>
+
+            <!-- 01. MY FAMILY -->
+            <div class="gallery-collection active" id="family">
+
+                <div class="collection-heading">
+                    <h3>My Family</h3>
+                    <p>Some of my favourite memories with my family.</p>
+                </div>
+
+                <div class="memory-grid">
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="fam 1.jpg" alt="Family memory 1" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>FAMILY MEMORY 01</span>
+                            <h4>Family Moments</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="fam 2.jpg" alt="Family memory 2" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>FAMILY MEMORY 02</span>
+                            <h4>Beautiful Memories</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="fam 3.jpg" alt="Family memory 3" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>FAMILY MEMORY 03</span>
+                            <h4>Our Togetherness</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="fam 4.jpg" alt="Family memory 4" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>FAMILY MEMORY 04</span>
+                            <h4>Special Day</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="fam 5.jpg" alt="Family memory 5" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>FAMILY MEMORY 05</span>
+                            <h4>Little Moments</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="fam 6.jpg" alt="Family memory 6" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>FAMILY MEMORY 06</span>
+                            <h4>Unforgettable Moments</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 02. SIBLINGS -->
+            <div class="gallery-collection" id="siblings">
+
+                <div class="collection-heading">
+                    <h3>Siblings</h3>
+                    <p>Memories and moments with my siblings.</p>
+                </div>
+
+                <div class="memory-grid">
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="sib 1.jpg" alt="Sibling memory 1" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SIBLINGS 01</span>
+                            <h4>Sibling Memories</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="sib 2.jpg" alt="Sibling memory 2" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SIBLINGS 02</span>
+                            <h4>Growing Together</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="sib 3.jpg" alt="Sibling memory 3" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SIBLINGS 03</span>
+                            <h4>Our Moments</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="sib 4.jpg" alt="Sibling memory 4" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SIBLINGS 04</span>
+                            <h4>Special Memories</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="sib 5.jpg" alt="Sibling memory 5" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SIBLINGS 05</span>
+                            <h4>Good Times</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="sib 6.jpg" alt="Sibling memory 6" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SIBLINGS 06</span>
+                            <h4>Forever Memories</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 03. MYSELF -->
+            <div class="gallery-collection" id="myself">
+
+                <div class="collection-heading">
+                    <h3>Myself</h3>
+                    <p>A collection of personal pictures and memories.</p>
+                </div>
+
+                <div class="memory-grid">
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="my 1.jpg" alt="Personal photo 1" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MYSELF 01</span>
+                            <h4>Personal Portrait</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="my 4.jpg" alt="Personal photo 2" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MYSELF 02</span>
+                            <h4>Favourite Picture</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="my 3.jpg" alt="Personal photo 3" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MYSELF 03</span>
+                            <h4>A Day to Remember</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="my 2.jpg" alt="Personal photo 4" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MYSELF 04</span>
+                            <h4>Little Adventures</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="my 5.jpg" alt="Personal photo 5" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MYSELF 05</span>
+                            <h4>Random Moments</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="my 6.jpg" alt="Personal photo 6" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MYSELF 06</span>
+                            <h4>Another Chapter</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 04. WITH HER -->
+            <div class="gallery-collection" id="with-her">
+
+                <div class="collection-heading">
+                    <h3>With Her</h3>
+                    <p>Memories and moments worth keeping.</p>
+                </div>
+
+                <div class="memory-grid">
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="together 1.jpg" alt="Memory with her 1" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MEMORY 01</span>
+                            <h4>A Special Moment</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="together 2.jpg" alt="Memory with her 2" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MEMORY 02</span>
+                            <h4>Favourite Memory</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="together 3.jpg" alt="Memory with her 3" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MEMORY 03</span>
+                            <h4>Beautiful Day</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="together 4.jpg" alt="Memory with her 4" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MEMORY 04</span>
+                            <h4>Little Things</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="together 5.jpg" alt="Memory with her 5" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MEMORY 05</span>
+                            <h4>Good Memories</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="together 6.jpg" alt="Memory with her 6" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>MEMORY 06</span>
+                            <h4>Unforgettable</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 05. SECONDARY SCHOOL -->
+            <div class="gallery-collection" id="school">
+
+                <div class="collection-heading">
+                    <h3>Secondary School</h3>
+                    <p>Memories from my school days and activities.</p>
+                </div>
+
+                <div class="memory-grid">
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="S1.jpg" alt="School memory 1" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SCHOOL MEMORY 01</span>
+                            <h4>School Days</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="S2.jpg" alt="School memory 2" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SCHOOL MEMORY 02</span>
+                            <h4>Class Memories</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="S3.jpg" alt="School memory 3" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SCHOOL MEMORY 03</span>
+                            <h4>School Activities</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="S4.jpg" alt="School memory 4" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SCHOOL MEMORY 04</span>
+                            <h4>With Friends</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="S5.jpg" alt="School memory 5" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SCHOOL MEMORY 05</span>
+                            <h4>Special Events</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="S6.jpg" alt="School memory 6" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>SCHOOL MEMORY 06</span>
+                            <h4>Lasting Memories</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 06. INDUSTRIAL TRAINING -->
+            <div class="gallery-collection" id="training">
+
+                <div class="collection-heading">
+                    <h3>Industrial Training</h3>
+                    <p>My experiences and activities during internship.</p>
+                </div>
+
+                <div class="memory-grid">
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="intern1.jpg" alt="Training memory 1" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>TRAINING 01</span>
+                            <h4>First Day</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="intern2.jpg" alt="Training memory 2" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>TRAINING 02</span>
+                            <h4>Workplace Memories</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="intern3.jpg" alt="Training memory 3" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>TRAINING 03</span>
+                            <h4>Knowledge Camp</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="intern4.jpg" alt="Training memory 4" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>TRAINING 04</span>
+                            <h4>SCALF Event</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="intern5.jpg" alt="Training memory 5" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>TRAINING 05</span>
+                            <h4>Bejalai Storyteller</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="intern6.jpg" alt="Training memory 6" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>TRAINING 06</span>
+                            <h4>Internship Memories</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 07. DIPLOMA ERA -->
+            <div class="gallery-collection" id="diploma">
+
+                <div class="collection-heading">
+                    <h3>Diploma Era</h3>
+                    <p>Memories, friendships and experiences throughout my diploma journey.</p>
+                </div>
+
+                <div class="memory-grid">
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="uni1.jpg" alt="Diploma memory 1" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>DIPLOMA 01</span>
+                            <h4>First Semester</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="uni2.jpg" alt="Diploma memory 2" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>DIPLOMA 02</span>
+                            <h4>University Friends</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="uni7.jpg" alt="Diploma memory 3" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>DIPLOMA 03</span>
+                            <h4>Campus Life</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="uni4.jpg" alt="Diploma memory 4" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>DIPLOMA 04</span>
+                            <h4>Team Building</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="uni5.jpg" alt="Diploma memory 5" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>DIPLOMA 05</span>
+                            <h4>Class Activities</h4>
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <div class="memory-photo">
+                            <img src="uni6.jpg" alt="Diploma memory 6" loading="lazy">
+                        </div>
+                        <div class="memory-caption">
+                            <span>DIPLOMA 06</span>
+                            <h4>Special Moments</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="section-kicker">
+                STAY CONNECTED
+            </p>
+
+            <h2>
+                More About Me
+            </h2>
+        </div>
+
+    </div>
+
+    <div class="contact-strip">
+
+        <!-- INSTAGRAM -->
+        <div>
+            <span class="contact-label">
+                INSTAGRAM
+            </span>
+
+            <a href="https://www.instagram.com/hq_antisocial?lqvp=MXV0NGl4emV3NWQ2Yg%3D%3D&utm_source=qr"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                @hq_antisocial
+
+            </a>
+        </div>
+
+
+        <!-- FACEBOOK -->
+        <div>
+            <span class="contact-label">
+                FACEBOOK
+            </span>
+
+            <a href="https://www.facebook.com/Muhd_Haziq/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Muhd Haziq
+
+            </a>
+        </div>
+
+
+        <!-- TIKTOK -->
+        <div>
+            <span class="contact-label">
+                TIKTOK
+            </span>
+
+            <a href="https://www.tiktok.com/@.hasleepy"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                @hasleepy
+
+            </a>
+        </div>
+
+
+    </div>
+
+</section>
+
+
+    <!-- LARGE PHOTO VIEWER -->
+    <div class="photo-viewer" id="photoViewer">
+
+        <button class="photo-viewer-close"
+                id="closeViewer"
+                aria-label="Close photo viewer">
+            &times;
+        </button>
+
+        <img src="" alt="Enlarged gallery photograph" id="viewerImage">
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a href="index.html" class="footer-logo">HAZZZ</a>
+
+        <p>© 2026 created by Vyron Qymberlly.Personal Website.</p>
+
+        <p class="footer-tagline">
+            Every life has a story. This is mine.
+        </p>
+
+    </footer>
+
+    <!-- GALLERY JAVASCRIPT -->
+    <script>
+
+        // CHANGE PHOTO CATEGORY
+        const categorySelect = document.getElementById("galleryCategory");
+        const collections = document.querySelectorAll(".gallery-collection");
+
+        categorySelect.addEventListener("change", function () {
+
+            collections.forEach(function (collection) {
+                collection.classList.remove("active");
+            });
+
+            const selectedCollection = document.getElementById(this.value);
+
+            if (selectedCollection) {
+                selectedCollection.classList.add("active");
+            }
+
+        });
+
+
+        // OPEN LARGE PHOTO
+        const photoViewer = document.getElementById("photoViewer");
+        const viewerImage = document.getElementById("viewerImage");
+        const closeViewer = document.getElementById("closeViewer");
+
+        document.querySelectorAll(".memory-photo img").forEach(function (photo) {
+
+            photo.addEventListener("click", function () {
+
+                viewerImage.src = this.src;
+                viewerImage.alt = this.alt;
+
+                photoViewer.classList.add("active");
+                document.body.style.overflow = "hidden";
+
+            });
+
+        });
+
+
+        // CLOSE PHOTO VIEWER
+        function closePhotoViewer() {
+
+            photoViewer.classList.remove("active");
+            viewerImage.src = "";
+            document.body.style.overflow = "";
+
+        }
+
+        closeViewer.addEventListener("click", closePhotoViewer);
+
+
+        // CLOSE WHEN CLICKING OUTSIDE THE PHOTO
+        photoViewer.addEventListener("click", function (event) {
+
+            if (event.target === photoViewer) {
+                closePhotoViewer();
+            }
+
+        });
+
+
+        // CLOSE USING ESCAPE KEY
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape" && photoViewer.classList.contains("active")) {
+                closePhotoViewer();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
